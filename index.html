@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A special Happy New Year message filled with love">
+    <title>Happy New Year, My Love! 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Countdown Screen (shown first) -->
+    <div class="countdown-screen" id="countdownScreen">
+        <div class="countdown-card">
+            <h2 class="countdown-title">New Year <span id="countdownYear"></span></h2>
+            <p class="countdown-subtitle">Countdown to Our New Beginning</p>
+
+            <div class="countdown-display">
+                <div class="time-unit">
+                    <div class="time-value" id="days">00</div>
+                    <div class="time-label">Days</div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-unit">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-unit">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-unit">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+
+            <button class="skip-button" id="skipButton">
+                Open Message Early 💕
+            </button>
+
+            <p class="countdown-note">Or wait for the countdown to finish...</p>
+        </div>
+    </div>
+
+    <!-- Main Message (hidden initially) -->
+    <div class="container" id="messageContainer" style="display: none;">
+        <div class="card">
+            <!-- Year transition - dynamically populated -->
+            <div class="year-transition">
+                <span class="old-year" id="oldYear"></span>
+                <span class="divider">|</span>
+                <span class="new-year" id="newYear"></span>
+            </div>
+
+            <!-- Main heading -->
+            <h1 class="main-title">Happy New Year</h1>
+
+            <!-- Subtitle -->
+            <p class="subtitle">To My Beautiful Girlfriend</p>
+
+            <!-- Decorative line -->
+            <div class="decorative-line"></div>
+
+            <!-- Message content -->
+            <div class="message-content">
+                <p class="message-text">
+                    As we step into <span class="year-highlight" id="yearInText"></span>, I want you to know that you
+                    are my greatest blessing.
+                    Every moment with you is a treasure, and I'm so grateful to have you by my side.
+                </p>
+
+                <p class="message-text">
+                    This new year, I promise to love you more deeply, laugh with you more often,
+                    and create even more beautiful memories together. You make every day feel like
+                    a celebration, and I can't wait to see what adventures await us.
+                </p>
+
+                <p class="message-text special">
+                    Here's to us, to our love, and to a year filled with joy, dreams, and endless possibilities! 💕
+                </p>
+            </div>
+
+            <!-- Interactive button -->
+            <button class="love-button" id="loveButton">
+                <span class="button-text">A Special Message</span>
+                <span class="button-icon">💖</span>
+            </button>
+
+            <!-- Hidden surprise message -->
+            <div class="surprise-message" id="surpriseMessage">
+                <p class="surprise-text">
+                    I love you more than words can express!
+                    You are my today and all of my tomorrows. ✨
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer with dynamic year -->
+        <div class="footer">
+            <p>With all my love, always and forever 💕</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,528 @@
+/* ===== CSS Variables & Design Tokens ===== */
+:root {
+    /* Elegant Color Palette */
+    --primary-color: #d4a5a5;
+    --secondary-color: #9b6b6b;
+    --accent-color: #e8c4c4;
+    --gold-accent: #d4af37;
+
+    /* Background Colors */
+    --bg-primary: #1a1a1d;
+    --bg-secondary: #2d2d30;
+    --bg-card: #ffffff;
+
+    /* Text Colors */
+    --text-primary: #2d2d30;
+    --text-secondary: #6b6b6b;
+    --text-light: #ffffff;
+    --text-accent: #9b6b6b;
+
+    /* Typography */
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Effects */
+    --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 15px 50px rgba(0, 0, 0, 0.15);
+    --transition-smooth: all 0.3s ease;
+}
+
+/* ===== Global Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, #1a1a1d 0%, #2d2d30 100%);
+    min-height: 100vh;
+    min-height: 100svh;
+    /* Use small viewport height for mobile browsers */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
+    padding: var(--spacing-md);
+}
+
+/* ===== Floating Hearts Background ===== */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.2;
+    animation: floatHeart 15s infinite ease-in-out;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.15;
+    }
+
+    90% {
+        opacity: 0.15;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== Main Container ===== */
+.container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 700px;
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Card ===== */
+.card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-medium);
+    transition: var(--transition-smooth);
+}
+
+/* ===== Year Transition ===== */
+.year-transition {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+}
+
+.old-year {
+    opacity: 0.5;
+    transition: var(--transition-smooth);
+}
+
+.divider {
+    color: var(--primary-color);
+    font-weight: 300;
+}
+
+.new-year {
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+/* ===== Main Title ===== */
+.main-title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* ===== Subtitle ===== */
+.subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-accent);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* ===== Decorative Line ===== */
+.decorative-line {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    margin: 0 auto var(--spacing-lg);
+}
+
+/* ===== Message Content ===== */
+.message-content {
+    margin-bottom: var(--spacing-xl);
+}
+
+.message-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+    font-weight: 300;
+}
+
+.year-highlight {
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+.message-text.special {
+    color: var(--text-accent);
+    font-weight: 400;
+    font-style: italic;
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--accent-color);
+}
+
+/* ===== Love Button ===== */
+.love-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+    width: 100%;
+    padding: var(--spacing-md);
+    font-size: 1rem;
+    font-weight: 400;
+    font-family: var(--font-body);
+    color: var(--text-light);
+    background: var(--secondary-color);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    letter-spacing: 1px;
+}
+
+.love-button:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+.love-button:active {
+    transform: translateY(0);
+}
+
+.button-icon {
+    font-size: 1.2rem;
+    animation: heartPulse 2s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ===== Surprise Message ===== */
+.surprise-message {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--accent-color);
+    border-radius: 15px;
+    text-align: center;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+
+.surprise-message.show {
+    opacity: 1;
+    max-height: 200px;
+    margin-top: var(--spacing-lg);
+}
+
+.surprise-text {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    font-style: italic;
+}
+
+/* ===== Countdown Screen ===== */
+.countdown-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: var(--spacing-md);
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.countdown-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.countdown-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-medium);
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    animation: fadeIn 1s ease-out;
+}
+
+.countdown-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 400;
+}
+
+.countdown-subtitle {
+    font-size: 1rem;
+    color: var(--text-accent);
+    margin-bottom: var(--spacing-xl);
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.countdown-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 70px;
+}
+
+.time-value {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+}
+
+.time-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 300;
+}
+
+.time-separator {
+    font-size: 2rem;
+    color: var(--primary-color);
+    font-weight: 300;
+    margin: 0 var(--spacing-xs);
+}
+
+.skip-button {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-family: var(--font-body);
+    color: var(--text-light);
+    background: var(--secondary-color);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    letter-spacing: 1px;
+    margin-bottom: var(--spacing-md);
+    min-height: 56px;
+}
+
+.skip-button:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+.skip-button:active {
+    transform: translateY(0);
+}
+
+.countdown-note {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* ===== Footer ===== */
+.footer {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 300;
+    opacity: 0.7;
+}
+
+/* ===== Mobile Optimization for Infinix Note 30 Pro 5G ===== */
+/* Default styles are mobile-first for 1080x2460px display */
+
+body {
+    padding: var(--spacing-sm);
+}
+
+.container {
+    max-width: 100%;
+}
+
+.card {
+    padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.year-transition {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-xl);
+}
+
+.main-title {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-md);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-xl);
+}
+
+.decorative-line {
+    margin-bottom: var(--spacing-xl);
+}
+
+.message-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    margin-bottom: var(--spacing-lg);
+}
+
+.message-text.special {
+    font-size: 1.15rem;
+    padding-top: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+}
+
+.love-button {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1.1rem;
+    min-height: 56px;
+    /* Touch-friendly size */
+}
+
+.surprise-message {
+    padding: var(--spacing-xl);
+}
+
+.surprise-text {
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.footer {
+    margin-top: var(--spacing-xl);
+    font-size: 0.95rem;
+    padding-bottom: var(--spacing-lg);
+}
+
+/* ===== Responsive Design for Larger Screens ===== */
+@media (min-width: 768px) {
+    body {
+        padding: var(--spacing-md);
+    }
+
+    .container {
+        max-width: 700px;
+    }
+
+    .card {
+        padding: var(--spacing-xl);
+    }
+
+    .main-title {
+        font-size: 3.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.3rem;
+    }
+
+    .year-transition {
+        font-size: 1.2rem;
+    }
+
+    .message-text {
+        font-size: 1.1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-title {
+        font-size: 4rem;
+    }
+
+    .message-text {
+        font-size: 1.15rem;
+    }
+}
